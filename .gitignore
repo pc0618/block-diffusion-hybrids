@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.modal_native_pkgs/
+logs/
+.DS_Store
+.env
+.venv/
+.modal_launcher_venv/
+scripts/runpod_*_fixed.sh
+*.pt
+runs/
+wandb/
+cache/
+hf/

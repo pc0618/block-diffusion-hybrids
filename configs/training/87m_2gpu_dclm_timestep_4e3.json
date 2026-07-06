@@ -1,0 +1,57 @@
+{
+  "description": "87M 2-GPU DCLM timestep-conditioning ablation at LR 4e-3 for the BD3LM training path.",
+  "scale": "87m",
+  "nproc_per_node": 2,
+  "zero_stage": 2,
+  "dataset": "dclm",
+  "hf_dataset": "mlfoundations/dclm-baseline-1.0-parquet",
+  "hf_dataset_config": "",
+  "hf_split": "train",
+  "hf_text_field": "text",
+  "tokenizer": "gpt2",
+  "streaming": true,
+  "train_seq_len": 8192,
+  "max_seq_len": 262144,
+  "block_size": 256,
+  "diffusion_steps": 16,
+  "training_objective": "bd3lm",
+  "bd3lm_sampling_eps": "1e-3",
+  "use_timestep_conditioning": true,
+  "position_encoding": "rope",
+  "rope_theta": "10000.0",
+  "batch_size": 8,
+  "grad_accum": 1,
+  "steps": 38147,
+  "warmup_steps": 2000,
+  "save_every": 500,
+  "eval_every": 0,
+  "seed": 0,
+  "shuffle_buffer": 10000,
+  "num_workers": 0,
+  "precision": "bf16",
+  "activation_checkpointing": false,
+  "fused_adamw": false,
+  "check_finite": true,
+  "wandb_project": "bdlm-87m-dclm-timestep-ablation",
+  "out_root": "runs/paper_training/87m_2gpu_dclm_timestep_4e3",
+  "run_suffix": "timestep-4e3",
+  "notes": "Global batch is 16: 2 GPUs x per-GPU batch 8 x grad_accum 1. Rows run 38147 steps, which is 5000003584 tokens at 8192 sequence length. This is the paper-facing 4e-3 timestep-conditioning comparison; the no-timestep comparator is the 4e-3 row from configs/training/87m_2gpu_dclm.json.",
+  "rows": [
+    {
+      "key": "full_attention",
+      "lr": "4e-3"
+    },
+    {
+      "key": "full_diffumamba_h",
+      "lr": "4e-3"
+    },
+    {
+      "key": "bdlm_attention",
+      "lr": "4e-3"
+    },
+    {
+      "key": "bdlm_mamba2_h",
+      "lr": "4e-3"
+    }
+  ]
+}

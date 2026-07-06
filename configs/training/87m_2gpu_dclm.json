@@ -1,0 +1,57 @@
+{
+  "description": "87M 2-GPU DCLM reproduction sweep for the BD3LM training path.",
+  "scale": "87m",
+  "nproc_per_node": 2,
+  "zero_stage": 2,
+  "dataset": "dclm",
+  "hf_dataset": "mlfoundations/dclm-baseline-1.0-parquet",
+  "hf_dataset_config": "",
+  "hf_split": "train",
+  "hf_text_field": "text",
+  "tokenizer": "gpt2",
+  "streaming": true,
+  "train_seq_len": 8192,
+  "max_seq_len": 262144,
+  "block_size": 256,
+  "diffusion_steps": 16,
+  "training_objective": "bd3lm",
+  "bd3lm_sampling_eps": "1e-3",
+  "use_timestep_conditioning": false,
+  "position_encoding": "rope",
+  "rope_theta": "10000.0",
+  "batch_size": 16,
+  "grad_accum": 1,
+  "steps": 19074,
+  "warmup_steps": 2000,
+  "save_every": 500,
+  "eval_every": 0,
+  "seed": 0,
+  "shuffle_buffer": 10000,
+  "num_workers": 0,
+  "precision": "bf16",
+  "activation_checkpointing": false,
+  "fused_adamw": false,
+  "check_finite": true,
+  "wandb_project": "bdlm-87m-dclm-reproduction",
+  "out_root": "runs/paper_training/87m_2gpu_dclm",
+  "run_suffix": "release",
+  "notes": "Global batch is 32: 2 GPUs x per-GPU batch 16 x grad_accum 1. Rows run 19074 steps, which is 5000134656 tokens at 8192 sequence length. The tokenizer is GPT-2 and the model context is RoPE 262144 while training examples are packed to 8192 tokens.",
+  "rows": [
+    {
+      "key": "full_attention",
+      "lrs": ["5e-4", "1e-3", "2e-3", "4e-3", "8e-3"]
+    },
+    {
+      "key": "full_diffumamba_h",
+      "lrs": ["5e-4", "1e-3", "2e-3", "4e-3", "8e-3"]
+    },
+    {
+      "key": "bdlm_attention",
+      "lrs": ["5e-4", "1e-3", "2e-3", "4e-3", "8e-3"]
+    },
+    {
+      "key": "bdlm_mamba2_h",
+      "lrs": ["5e-4", "1e-3", "2e-3", "4e-3", "8e-3"]
+    }
+  ]
+}
