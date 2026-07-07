@@ -27,18 +27,17 @@ Modal for Academics compute grant.
 
 ## Citation
 
-The arXiv entry is forthcoming. For now, please cite the repository or use this
-placeholder:
+Please cite the arXiv preprint:
 
 ```bibtex
 @misc{chaturvedi2026traininghybridbdlm,
   title        = {Training Hybrid Block Diffusion Language Models with Partial Bidirectionality},
   author       = {Chaturvedi, Pranshu and Shroff, Parth and Suresh, Tarun and Kang, Hangoo and Wen, Kaiyue},
   year         = {2026},
-  eprint       = {ARXIV_ID_PLACEHOLDER},
+  eprint       = {2607.02805},
   archivePrefix = {arXiv},
   primaryClass = {cs.CL},
-  url          = {https://arxiv.org/abs/ARXIV_ID_PLACEHOLDER}
+  url          = {https://arxiv.org/abs/2607.02805}
 }
 ```
 
